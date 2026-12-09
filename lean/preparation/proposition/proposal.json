@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H_A$ and $H_B$ be finite-dimensional complex Hilbert spaces and let $\\Lambda$ be a completely positive trace-preserving (CPTP) map on the operators on $H_A\\otimes H_B$.",
+      "id": "square-bipartite-channel",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (dA dB r : ℕ) (K : Fin r → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    ∑ k, (K k)ᴴ * K k = 1 →\n      CampbellLogNegativity.capAssisted K = CampbellLogNegativity.capSep K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite Kraus family satisfies $\\sum_k K_k^\\dagger K_k=I$.",
+      "id": "kraus-trace-preservation",
+      "lean_fragment": "  ∀ (dA dB r : ℕ) (K : Fin r → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    ∑ k, (K k)ᴴ * K k = 1 →\n      CampbellLogNegativity.capAssisted K = CampbellLogNegativity.capSep K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair of finite-dimensional local ancillas $A',B'$, write $\\widehat\\Lambda=\\Lambda\\otimes\\mathrm{id}_{A'B'}$, with systems ordered across the cut $AA':BB'$.",
+      "id": "local-ancilla-extension",
+      "lean_fragment": "noncomputable def CampbellLogNegativity.extend {dA dB a b r : ℕ}\n    (K : Fin r → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n    (ρ : Matrix ((Fin dA × Fin a) × (Fin dB × Fin b))\n      ((Fin dA × Fin a) × (Fin dB × Fin b)) ℂ) :\n    Matrix ((Fin dA × Fin a) × (Fin dB × Fin b))\n      ((Fin dA × Fin a) × (Fin dB × Fin b)) ℂ :=\n  let reorder := Equiv.prodProdProdComm (Fin dA) (Fin dB) (Fin a) (Fin b)\n  let L (k : Fin r) :=\n    Matrix.reindex reorder reorder (K k ⊗ₖ (1 : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ))\n  ∑ k, L k * ρ * (L k)ᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal S_{AA':BB'}$ be the convex hull of product density matrices across this cut, and let $\\mathcal D_{AA'BB'}$ be all density matrices on the four systems.",
+      "id": "density-and-separable-domains",
+      "lean_fragment": "def CampbellLogNegativity.IsDensity {I : Type*} [Fintype I]\n    (ρ : Matrix I I ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- A finite convex mixture of product density matrices across the two parties. -/\ndef CampbellLogNegativity.IsSeparable {A B : Type*} [Fintype A] [Fintype B]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Prop :=\n  ∃ (n : ℕ) (p : Fin n → ℝ) (σ : Fin n → Matrix A A ℂ) (τ : Fin n → Matrix B B ℂ),\n    (∀ t, 0 ≤ p t) ∧\n      (∑ t, p t = 1) ∧\n      (∀ t, CampbellLogNegativity.IsDensity (σ t) ∧ CampbellLogNegativity.IsDensity (τ t)) ∧\n      ρ = ∑ t, (p t : ℂ) • (σ t ⊗ₖ τ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a density matrix $\\rho$ on these four systems set\n$$E_{\\mathrm{LN}}(\\rho)=\\log_2\\!\\left\\|\\rho^{\\Gamma_{BB'}}\\right\\|_1,$$\nwhere $\\Gamma_{BB'}$ is partial transposition on Bob’s side and $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$.",
+      "id": "base-two-log-negativity",
+      "lean_fragment": "def CampbellLogNegativity.partialTranspose {A B : Type*}\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix (A × B) (A × B) ℂ :=\n  fun i j => ρ (i.1, j.2) (j.1, i.2)\n\nopen Classical in\n/-- The trace norm is the trace of the positive square root of Xᴴ * X. -/\nnoncomputable def CampbellLogNegativity.traceNorm {I J R : Type*}\n    [Fintype I] [Fintype J] [RCLike R] (X : Matrix I J R) : ℝ :=\n  RCLike.re (CFC.sqrt (Xᴴ * X)).trace\n\nnoncomputable def CampbellLogNegativity.logNegativity {A B : Type*}\n    [Fintype A] [Fintype B] (ρ : Matrix (A × B) (A × B) ℂ) : ℝ :=\n  Real.logb 2 (CampbellLogNegativity.traceNorm (CampbellLogNegativity.partialTranspose ρ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E_{\\mathrm{LN}}(\\Lambda)=\\sup_{A',B',\\ \\sigma\\in\\mathcal S_{AA':BB'}} E_{\\mathrm{LN}}(\\widehat\\Lambda(\\sigma)),$$",
+      "id": "unassisted-capacity",
+      "lean_fragment": "  ⨆ (a : ℕ) (b : ℕ)\n    (σ : Matrix ((Fin dA × Fin a) × (Fin dB × Fin b))\n      ((Fin dA × Fin a) × (Fin dB × Fin b)) ℂ)\n    (_ : CampbellLogNegativity.IsDensity σ ∧ CampbellLogNegativity.IsSeparable σ),\n    (CampbellLogNegativity.logNegativity (CampbellLogNegativity.extend K σ) : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E_{\\mathrm{LN}}^{D}(\\Lambda)=\\sup_{A',B',\\ \\rho\\in\\mathcal D_{AA'BB'}}\\left(E_{\\mathrm{LN}}(\\widehat\\Lambda(\\rho))-E_{\\mathrm{LN}}(\\rho)\\right).$$",
+      "id": "assisted-capacity",
+      "lean_fragment": "  ⨆ (a : ℕ) (b : ℕ)\n    (ρ : Matrix ((Fin dA × Fin a) × (Fin dB × Fin b))\n      ((Fin dA × Fin a) × (Fin dB × Fin b)) ℂ)\n    (_ : CampbellLogNegativity.IsDensity ρ),\n    ((CampbellLogNegativity.logNegativity (CampbellLogNegativity.extend K ρ) -\n        CampbellLogNegativity.logNegativity ρ : ℝ) : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $E_{\\mathrm{LN}}^{D}(\\Lambda)=E_{\\mathrm{LN}}(\\Lambda)$ hold for every such $\\Lambda$?",
+      "id": "universal-capacity-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (dA dB r : ℕ) (K : Fin r → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    ∑ k, (K k)ᴴ * K k = 1 →\n      CampbellLogNegativity.capAssisted K = CampbellLogNegativity.capSep K",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b12102bce37b58a338fdf19cfdb355af611fdb9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition records the all-CPTP equality in finite dimensions. It makes the two ancillary dimensions, the separable and density input domains, and the input subtraction explicit.",
+      "credit": "Earl T. Campbell posed the all-CPTP question in Section VII of arXiv:1007.1445v2 in 2010. His Theorem 3 handles basic unitaries. The fixed TrureTuring declaration gives the later two-qutrit CPTP refutation.",
+      "motivation": "Campbell asks whether prior shared entanglement can increase the net log-negativity gained from a single use of a bipartite channel when arbitrary finite local ancillas are available.",
+      "statement": "Let $H_A$ and $H_B$ be finite-dimensional complex Hilbert spaces and let $\\Lambda$ be a completely positive trace-preserving (CPTP) map on the operators on $H_A\\otimes H_B$. For each pair of finite-dimensional local ancillas $A',B'$, write $\\widehat\\Lambda=\\Lambda\\otimes\\mathrm{id}_{A'B'}$, with systems ordered across the cut $AA':BB'$. For a density matrix $\\rho$ on these four systems set\n$$E_{\\mathrm{LN}}(\\rho)=\\log_2\\!\\left\\|\\rho^{\\Gamma_{BB'}}\\right\\|_1,$$\nwhere $\\Gamma_{BB'}$ is partial transposition on Bob’s side and $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$.\n\nLet $\\mathcal S_{AA':BB'}$ be the convex hull of product density matrices across this cut, and let $\\mathcal D_{AA'BB'}$ be all density matrices on the four systems. Define the unassisted and assisted capacities by\n$$E_{\\mathrm{LN}}(\\Lambda)=\\sup_{A',B',\\ \\sigma\\in\\mathcal S_{AA':BB'}} E_{\\mathrm{LN}}(\\widehat\\Lambda(\\sigma)),$$\n$$E_{\\mathrm{LN}}^{D}(\\Lambda)=\\sup_{A',B',\\ \\rho\\in\\mathcal D_{AA'BB'}}\\left(E_{\\mathrm{LN}}(\\widehat\\Lambda(\\rho))-E_{\\mathrm{LN}}(\\rho)\\right).$$\nDoes $E_{\\mathrm{LN}}^{D}(\\Lambda)=E_{\\mathrm{LN}}(\\Lambda)$ hold for every such $\\Lambda$?",
+      "title": "Campbell’s question on resource independence of log-negativity entangling capacity for CPTP maps"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确量化两个局部辅助系统的维数，分别以可分态和所有密度态为输入，并在有纠缠辅助的目标中扣除输入对数负性。",
+      "credit": "Earl T. Campbell 于 2010 年在 arXiv:1007.1445v2 第 VII 节提出全体 CPTP 映射的子问，并在定理 3 解决基本酉算符的情形。固定的 TrureTuring 声明给出了两个三能级系统上的 CPTP 反例。",
+      "motivation": "当两方均可使用任意有限维局部辅助系统时，Campbell 问预先共享纠缠能否增加单次使用双体信道所获得的对数负性净增量。",
+      "statement": "设 $H_A$ 和 $H_B$ 是有限维复希尔伯特空间，$\\Lambda$ 是作用于 $H_A\\otimes H_B$ 上算符的完全正保迹（CPTP）映射。对每一对有限维局部辅助系统 $A',B'$，记 $\\widehat\\Lambda=\\Lambda\\otimes\\mathrm{id}_{A'B'}$，并按 $AA':BB'$ 划分两方。对这四个系统上的密度矩阵 $\\rho$，定义\n$$E_{\\mathrm{LN}}(\\rho)=\\log_2\\!\\left\\|\\rho^{\\Gamma_{BB'}}\\right\\|_1,$$\n其中 $\\Gamma_{BB'}$ 表示在 Bob 一侧 $BB'$ 上取部分转置，$\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$。\n\n设 $\\mathcal S_{AA':BB'}$ 为按此划分的乘积密度矩阵的凸包，$\\mathcal D_{AA'BB'}$ 为四个系统上的全体密度矩阵。定义无辅助和有辅助的纠缠能力\n$$E_{\\mathrm{LN}}(\\Lambda)=\\sup_{A',B',\\ \\sigma\\in\\mathcal S_{AA':BB'}} E_{\\mathrm{LN}}(\\widehat\\Lambda(\\sigma)),$$\n$$E_{\\mathrm{LN}}^{D}(\\Lambda)=\\sup_{A',B',\\ \\rho\\in\\mathcal D_{AA'BB'}}\\left(E_{\\mathrm{LN}}(\\widehat\\Lambda(\\rho))-E_{\\mathrm{LN}}(\\rho)\\right).$$\n对每个这样的 $\\Lambda$，是否都有 $E_{\\mathrm{LN}}^{D}(\\Lambda)=E_{\\mathrm{LN}}(\\Lambda)$？",
+      "title": "Campbell 关于 CPTP 映射的对数负性纠缠能力是否资源独立的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165144-9D93-CampbellLogNegativityResourceIndependenceCPTP",
+  "review_scope": {
+    "boundary_cases": "One-dimensional ancillary factors include use of the target alone. A zero-dimensional factor admits no trace-one input and yields bottom for its indexed supremum. If a target dimension vanishes, both capacities are bottom.",
+    "correspondence": {
+      "conclusion": "For every admissible channel the frozen claim equates the assisted supremum of net gains with the supremum of output log-negativity over separable inputs.",
+      "correspondence": "The two EReal indexed suprema implement Eqs. (1) and (2). The log formula follows from Eqs. (4) and (5) and the rescaling after Eq. (6). The Kraus implementation uses the extension described in Section IV.",
+      "definitions": "A density matrix is positive semidefinite and trace one. Separability means a finite convex mixture of products. Log-negativity is the base-two log of the trace norm after partial transposition on Bob’s side.",
+      "hypotheses": "A square bipartite CPTP map is represented by a finite complete Kraus family. The ancillary spaces are arbitrary finite-dimensional local spaces, with identity action under the extension.",
+      "reviewer": "site-review-bHJATrGTbi8EXqxAZfmSAkiV25Thih8iO45La59rJhY",
+      "scope": "This source review covers the finite-dimensional all-CPTP question. Campbell’s unitary conjectures and Appendix B rescaling question have their own source locations.",
+      "source_statement": "Campbell, arXiv:1007.1445v2, Section VII, p. 7, opening paragraph, the all-CPTP clause. The capacities and state measure are specified in Section I, p. 2."
+    },
+    "dependencies": "The target imports Mathlib for finite matrix operations, continuous functional calculus, base-two logarithms and EReal suprema. The separate solution wrapper cites the fixed TrureTuring refutation.",
+    "domains": "The local target and ancilla spaces are independent finite complex spaces. The channel is square on the two targets and both optimizations use the AA′ versus BB′ bipartition.",
+    "nonvacuity": "With positive target dimensions, a one-term identity Kraus family satisfies completeness, and one-dimensional ancillas and a product density state furnish a feasible input for both suprema.",
+    "preparer": "site-publication-8b12102bce37b58a338fdf19cfdb355af611fdb9",
+    "reviewer": "site-review-bHJATrGTbi8EXqxAZfmSAkiV25Thih8iO45La59rJhY",
+    "source_sha256": "80d121d76acdbac94a558c14f6b6885800a1aff39a7a24b015a1a2308cd6714a",
+    "target_digest": "4c85f91e5fd63c2f53de61ce76106586dc68093df9652003f1376047ecd8c67d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Earl T. Campbell"
+    ],
+    "locator": "arXiv:1007.1445v2, §VII, p. 7, opening paragraph, the clause “or indeed all CPTP maps”.",
+    "path": "README.md",
+    "prior_credit": "Campbell posed the all-CPTP question and proved resource independence for basic unitaries, including two-qubit gates, in Theorem 3. The TrureTuring contributors refute the all-CPTP assertion with a two-qutrit measure-and-prepare channel. Their separable-input bound is uniform over local ancilla dimensions.",
+    "revision": "8b12102bce37b58a338fdf19cfdb355af611fdb9",
+    "sha256": "80d121d76acdbac94a558c14f6b6885800a1aff39a7a24b015a1a2308cd6714a"
+  },
+  "source_digest": "80d121d76acdbac94a558c14f6b6885800a1aff39a7a24b015a1a2308cd6714a",
+  "sources": {
+    "README.md": {
+      "sha256": "80d121d76acdbac94a558c14f6b6885800a1aff39a7a24b015a1a2308cd6714a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker MatrixOrder\n\n/-- A complex positive semidefinite matrix of trace one. -/\ndef CampbellLogNegativity.IsDensity {I : Type*} [Fintype I]\n    (ρ : Matrix I I ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- A finite convex mixture of product density matrices across the two parties. -/\ndef CampbellLogNegativity.IsSeparable {A B : Type*} [Fintype A] [Fintype B]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Prop :=\n  ∃ (n : ℕ) (p : Fin n → ℝ) (σ : Fin n → Matrix A A ℂ) (τ : Fin n → Matrix B B ℂ),\n    (∀ t, 0 ≤ p t) ∧\n      (∑ t, p t = 1) ∧\n      (∀ t, CampbellLogNegativity.IsDensity (σ t) ∧ CampbellLogNegativity.IsDensity (τ t)) ∧\n      ρ = ∑ t, (p t : ℂ) • (σ t ⊗ₖ τ t)\n\n/-- Transpose the indices on the second party. -/\ndef CampbellLogNegativity.partialTranspose {A B : Type*}\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix (A × B) (A × B) ℂ :=\n  fun i j => ρ (i.1, j.2) (j.1, i.2)\n\nopen Classical in\n/-- The trace norm is the trace of the positive square root of Xᴴ * X. -/\nnoncomputable def CampbellLogNegativity.traceNorm {I J R : Type*}\n    [Fintype I] [Fintype J] [RCLike R] (X : Matrix I J R) : ℝ :=\n  RCLike.re (CFC.sqrt (Xᴴ * X)).trace\n\nnoncomputable def CampbellLogNegativity.logNegativity {A B : Type*}\n    [Fintype A] [Fintype B] (ρ : Matrix (A × B) (A × B) ℂ) : ℝ :=\n  Real.logb 2 (CampbellLogNegativity.traceNorm (CampbellLogNegativity.partialTranspose ρ))\n\n/-- Apply the channel to AB and the identity to the local ancillas, in AA' | BB' order. -/\nnoncomputable def CampbellLogNegativity.extend {dA dB a b r : ℕ}\n    (K : Fin r → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n    (ρ : Matrix ((Fin dA × Fin a) × (Fin dB × Fin b))\n      ((Fin dA × Fin a) × (Fin dB × Fin b)) ℂ) :\n    Matrix ((Fin dA × Fin a) × (Fin dB × Fin b))\n      ((Fin dA × Fin a) × (Fin dB × Fin b)) ℂ :=\n  let reorder := Equiv.prodProdProdComm (Fin dA) (Fin dB) (Fin a) (Fin b)\n  let L (k : Fin r) :=\n    Matrix.reindex reorder reorder (K k ⊗ₖ (1 : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ))\n  ∑ k, L k * ρ * (L k)ᴴ\n\n/-- Equation (1), with separable inputs and arbitrary finite local ancillas. -/\nnoncomputable def CampbellLogNegativity.capSep {dA dB r : ℕ}\n    (K : Fin r → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ) : EReal :=\n  ⨆ (a : ℕ) (b : ℕ)\n    (σ : Matrix ((Fin dA × Fin a) × (Fin dB × Fin b))\n      ((Fin dA × Fin a) × (Fin dB × Fin b)) ℂ)\n    (_ : CampbellLogNegativity.IsDensity σ ∧ CampbellLogNegativity.IsSeparable σ),\n    (CampbellLogNegativity.logNegativity (CampbellLogNegativity.extend K σ) : EReal)\n\n/-- Equation (2), with the input log-negativity subtracted from the output log-negativity. -/\nnoncomputable def CampbellLogNegativity.capAssisted {dA dB r : ℕ}\n    (K : Fin r → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ) : EReal :=\n  ⨆ (a : ℕ) (b : ℕ)\n    (ρ : Matrix ((Fin dA × Fin a) × (Fin dB × Fin b))\n      ((Fin dA × Fin a) × (Fin dB × Fin b)) ℂ)\n    (_ : CampbellLogNegativity.IsDensity ρ),\n    ((CampbellLogNegativity.logNegativity (CampbellLogNegativity.extend K ρ) -\n        CampbellLogNegativity.logNegativity ρ : ℝ) : EReal)\n\n/-- Campbell's Section VII question for all finite-dimensional bipartite CPTP maps. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (dA dB r : ℕ) (K : Fin r → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    ∑ k, (K k)ᴴ * K k = 1 →\n      CampbellLogNegativity.capAssisted K = CampbellLogNegativity.capSep K\n",
+    "state": "preparing",
+    "target_digest": "4c85f91e5fd63c2f53de61ce76106586dc68093df9652003f1376047ecd8c67d"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The local dimensions can be unequal. When a target factor has dimension zero, both density-indexed suprema are bottom.",
+      "clause": "square-bipartite-channel",
+      "conclusion": "Every finite-dimensional square bipartite CPTP channel has a finite Kraus representation, so ranging over the families covers the source domain.",
+      "definitions": "The square matrices over complex scalars represent operators on the same bipartite Hilbert space at input and output.",
+      "dependencies": "Figure 1 and Section I set the target space, and Section IV Eq. (22) supplies the finite-dimensional Kraus representation.",
+      "hypotheses": "Complete positivity is supplied by the Kraus representation, and trace preservation requires the stated adjoint-product sum.",
+      "nonvacuity": "The identity channel in positive local dimensions has a one-element Kraus family satisfying the antecedent.",
+      "quantifiers": "The universal quantifier ranges over both local dimensions and every finite Kraus family on their tensor product.",
+      "scope_and_credit": "Campbell asks about all CPTP maps in Section VII, p. 7. Theorem 3 establishes the basic-unitary case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a nonempty target space an empty family cannot satisfy the equation because its sum is zero and identity is nonzero.",
+      "clause": "kraus-trace-preservation",
+      "conclusion": "Both capacities in the consequent are computed for the same trace-preserving channel represented by the family.",
+      "definitions": "The identity is the square matrix on the tensor-product target space. The dagger is the conjugate transpose.",
+      "dependencies": "The Kraus rule in Section IV Eq. (22) yields the trace condition in Section I by cyclicity of the matrix trace.",
+      "hypotheses": "The sum of K†K over the whole family equals the identity, which is the trace-preserving condition for the Kraus map.",
+      "nonvacuity": "A single identity Kraus operator is complete on every positive-dimensional bipartite target.",
+      "quantifiers": "For each pair of local dimensions and each choice of finite family length, the implication applies to every family satisfying completeness.",
+      "scope_and_credit": "This is the standard representation of the CPTP condition in Campbell’s question. The finite family length is unrestricted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One-dimensional ancillary spaces model an unused ancillary factor. Zero-dimensional factors supply no trace-one states.",
+      "clause": "local-ancilla-extension",
+      "conclusion": "The extension implements the tensor product of the given channel with the identity channel on the local ancillas.",
+      "definitions": "Kraus matrices tensored with ancilla identity are reindexed from AB A′B′ to AA′ BB′ before the channel acts.",
+      "dependencies": "Figure 1 and Section I make local ancillas freely available. Section IV writes the extension K tensor the two local identities.",
+      "hypotheses": "The channel retains the square target space and leaves both ancillary systems available on the same sides of the cut.",
+      "nonvacuity": "Both ancillary dimensions may equal one, with arbitrary legitimate target inputs then supplying admissible examples.",
+      "quantifiers": "Both capacity definitions take independent suprema over both local ancilla dimensions, without a dimension bound.",
+      "scope_and_credit": "Campbell’s optimization permits local entanglement inside either party. Across-party separability is imposed only in the unassisted objective.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mixtures may have zero weights, but an empty collection of weights cannot sum to one. The one-term case contains every product density matrix.",
+      "clause": "density-and-separable-domains",
+      "conclusion": "The two Lean predicates realize the input sets S and D appearing in the two source capacity definitions.",
+      "definitions": "Density means positive semidefinite with trace one. A separable input is a finite convex combination of tensor products of local density matrices.",
+      "dependencies": "The tensor product of positive semidefinite matrices is positive semidefinite and its trace is the product of the two local traces.",
+      "hypotheses": "Each local factor is a density matrix and the real weights are nonnegative and sum to one. Their mixture is itself a density matrix.",
+      "nonvacuity": "For each positive dimension pair, taking pure local rank-one states and a single weight of one produces an admissible separable density matrix.",
+      "quantifiers": "At each ancillary size the separable inputs are all finite mixtures of product states, and the assisted inputs range over all density matrices.",
+      "scope_and_credit": "Section I Eqs. (1) and (2) and Figure 3 specify Campbell’s two state domains. The latter domain includes PPT entangled states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A density matrix with positive partial transpose has trace norm one after transposition and therefore zero log-negativity.",
+      "clause": "base-two-log-negativity",
+      "conclusion": "Substituting Eq. (4) into the rescaling after Eq. (6) gives exactly the base-two logarithm of the norm in Eq. (5).",
+      "definitions": "The entry formula transposes the second party only, and the trace norm takes the real trace of the positive square root of X†X.",
+      "dependencies": "The complex matrix square root is applied to X†X. Its trace is real, as used by RCLike.re in the Lean definition.",
+      "hypotheses": "The arguments of the logarithm come from normalized density matrices whose partial transpose has trace one, so the trace norm is at least one.",
+      "nonvacuity": "Every product density matrix has positive partial transpose, making the value zero on the free product inputs.",
+      "quantifiers": "The state functional is applied to the input and output density matrices in the joint target and ancilla dimensions.",
+      "scope_and_credit": "The logarithmic negativity is the measure used in Campbell’s Section VII question and is defined via Section I Eqs. (4) and (5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ancilla sizes of one are included, and every empty admissible index contributes bottom to the extended-real supremum.",
+      "clause": "unassisted-capacity",
+      "conclusion": "This is Campbell’s Eq. (1) with the ancilla indices made explicit and the measure specialized to log-negativity.",
+      "definitions": "The objective applies the extended channel and measures its output log-negativity. The outer supremum is in the extended reals.",
+      "dependencies": "The construction uses IsDensity, IsSeparable, the ancilla extension, the state log-negativity and extended-real indexed suprema.",
+      "hypotheses": "The input must satisfy both density and separability. Density already follows from the convex-combination constraints on the local factors.",
+      "nonvacuity": "With positive local dimensions a pure product state is admissible and gives a finite output objective for a CPTP map.",
+      "quantifiers": "For every pair of finite local ancilla dimensions, the inner supremum ranges over all separable density inputs across the prescribed cut.",
+      "scope_and_credit": "Campbell’s unassisted optimization grants local ancillas even when the joint initial state is separable across the parties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Admissible separable states contribute their full output log-negativity because the input log-negativity is zero.",
+      "clause": "assisted-capacity",
+      "conclusion": "The upper envelope is the supremum of net gains specified by Campbell’s Eq. (2).",
+      "definitions": "The objective takes the real difference between output and input log-negativity for the same input before embedding into extended reals.",
+      "dependencies": "Both appearances of logNegativity use the same base and the same party grouping, and the subtraction occurs inside the indexed supremum.",
+      "hypotheses": "Admissibility requires a positive semidefinite trace-one input, and the same channel extension acts on it as for the unassisted capacity.",
+      "nonvacuity": "Every valid separable input is included among the assisted density inputs, so the domain is inhabited at positive dimensions.",
+      "quantifiers": "Both local ancillary dimensions are unrestricted and each density matrix at those dimensions is tested, including entangled inputs.",
+      "scope_and_credit": "Campbell compares assistance from prior shared entanglement in Eq. (2) with the separable-input objective of Eq. (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity channel is within the domain and has equal capacities. The fixed two-qutrit channel witnesses the strict inequality case.",
+      "clause": "universal-capacity-equality",
+      "conclusion": "The frozen proposition asserts universal equality. The fixed upstream result has the negation of the corresponding universal claim.",
+      "definitions": "Resource independence is equality of the assisted gain and the unassisted output capacity, compared as extended real numbers.",
+      "dependencies": "Section VII poses the question with the definitions in Section I. The upstream refutation cites a bound uniform in both ancillary dimensions.",
+      "hypotheses": "The comparison is made under Kraus completeness with both optimizations using the same target spaces and ancillary cut.",
+      "nonvacuity": "The counterexample is an actual complete Kraus family with two three-dimensional target factors and a valid assisted input.",
+      "quantifiers": "The outer universal claim covers every finite bipartite CPTP map, with both input optimization domains quantified within each map.",
+      "scope_and_credit": "Campbell posed the question in 2010. The TrureTuring contributors supplied the all-CPTP counterexample, while Campbell proved the basic-unitary case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f89d366b2a62620f1a27cc1b5e85aafc201a992d38ade398db0f02b1b8f02f4",
+  "repository": "lean4human/L4H-20261209-165144-9D93-CampbellLogNegativityResourceIndependenceCPTP",
+  "reviewer_operation": "site-review-bHJATrGTbi8EXqxAZfmSAkiV25Thih8iO45La59rJhY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen clauses account for the channel domain and completeness, arbitrary finite local ancillas and reindexing, density and separability, log-negativity, both optimized quantities, and universal equality. This covers the all-CPTP clause in Section VII with the definitions in Section I. A zero-dimensional index contributes bottom to each EReal supremum, so the extra Lean indices preserve the physical statement. The original v2 paper establishes the basic-unitary case and leaves the all-CPTP alternative as a question.",
+  "source_digest": "80d121d76acdbac94a558c14f6b6885800a1aff39a7a24b015a1a2308cd6714a",
+  "target_id": "proposition"
+}
