@@ -24,6 +24,30 @@
           "value": "这个问题考察两种方案均可使用任意有限维局部辅助系统时，预先共享的纠缠能否提高单次使用双体信道所获得的对数负性增量。"
         }
       },
+      "review": {
+        "boundary_cases": "One-dimensional ancillary factors include use of the target alone. A zero-dimensional factor admits no trace-one input and yields bottom for its indexed supremum. If a target dimension vanishes, both capacities are bottom.",
+        "correspondence": {
+          "conclusion": "For every admissible channel the frozen claim equates the assisted supremum of net gains with the supremum of output log-negativity over separable inputs.",
+          "correspondence": "The two EReal indexed suprema implement Eqs. (1) and (2). The log formula follows from Eqs. (4) and (5) and the rescaling after Eq. (6). The Kraus implementation uses the extension described in Section IV.",
+          "definitions": "A density matrix is positive semidefinite and trace one. Separability means a finite convex mixture of products. Log-negativity is the base-two log of the trace norm after partial transposition on Bob’s side.",
+          "hypotheses": "A square bipartite CPTP map is represented by a finite complete Kraus family. The ancillary spaces are arbitrary finite-dimensional local spaces, with identity action under the extension.",
+          "reviewer": "site-review-bHJATrGTbi8EXqxAZfmSAkiV25Thih8iO45La59rJhY",
+          "scope": "This source review covers the finite-dimensional all-CPTP question. Campbell’s unitary conjectures and Appendix B rescaling question have their own source locations.",
+          "source_statement": "Campbell, arXiv:1007.1445v2, Section VII, p. 7, opening paragraph, the all-CPTP clause. The capacities and state measure are specified in Section I, p. 2."
+        },
+        "dependencies": "The target imports Mathlib for finite matrix operations, continuous functional calculus, base-two logarithms and EReal suprema. The separate solution wrapper cites the fixed TrureTuring refutation.",
+        "domains": "The local target and ancilla spaces are independent finite complex spaces. The channel is square on the two targets and both optimizations use the AA′ versus BB′ bipartition.",
+        "evidence": {
+          "audit_sha256": "d09ea4cabbb4dc204b89fc6f50d7a00bb5cabb2ce42bcd295173c279720086df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f89d366b2a62620f1a27cc1b5e85aafc201a992d38ade398db0f02b1b8f02f4"
+        },
+        "nonvacuity": "With positive target dimensions, a one-term identity Kraus family satisfies completeness, and one-dimensional ancillas and a product density state furnish a feasible input for both suprema.",
+        "preparer": "site-publication-8b12102bce37b58a338fdf19cfdb355af611fdb9",
+        "reviewer": "site-review-bHJATrGTbi8EXqxAZfmSAkiV25Thih8iO45La59rJhY",
+        "source_sha256": "80d121d76acdbac94a558c14f6b6885800a1aff39a7a24b015a1a2308cd6714a",
+        "target_digest": "4c85f91e5fd63c2f53de61ce76106586dc68093df9652003f1376047ecd8c67d"
+      },
       "source": {
         "authors": [
           "Earl T. Campbell"
@@ -34,7 +58,7 @@
         "revision": "8b12102bce37b58a338fdf19cfdb355af611fdb9",
         "sha256": "80d121d76acdbac94a558c14f6b6885800a1aff39a7a24b015a1a2308cd6714a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4c85f91e5fd63c2f53de61ce76106586dc68093df9652003f1376047ecd8c67d"
     }
   }
